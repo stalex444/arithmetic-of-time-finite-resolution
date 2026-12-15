@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Resolution.eleven_bases",
+    "Resolution.quartic_pair",
+    "Resolution.threshold",
+    "Resolution.eventually_false",
+    "Resolution.cubic_exact_gap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

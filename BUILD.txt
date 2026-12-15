@@ -1,0 +1,37 @@
+Local verification on 15 December 2026
+Lean 4.35.0-rc2
+Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55
+Project name finite_resolution_coincidences
+
+1. lake build completed successfully (8981 jobs including cached dependencies).
+   The local build reused the pinned Mathlib cache. The 48 included Lean
+   sources comprise the complete local import closure. A clean build from
+   the zip on a different machine was not performed.
+2. The challenge has five statement placeholders. Axioms.lean printed
+   only propext, Classical.choice and Quot.sound for all five selected
+   theorems and reading_step, cubic_alias, scoreRatio and count_identity.
+   There are linter or deprecation warnings in reused source.
+3. The integrated local run of lake comparator --inadvisably-no-sandbox
+   exited 0. macOS lacks the Linux bubblewrap sandbox. This was a local
+   diagnostic on our own code, separate from registry verification.
+   Both the statement comparison and the axiom check succeeded.
+   The final console lines were
+     nanoda kernel accepts the solution
+     Running Lean default kernel on solution
+     Lean default kernel accepts the solution
+     Your solution is okay!
+   An earlier hand-built export omitted a required Lean primitive,
+   semiOutParam. The integrated command rebuilt both exports itself.
+4. Local formalization.yaml schema v0.4 and the ordered list of five
+   compared statements were checked. No editorial approval or registry
+   result is implied.
+
+Reproduction from this directory on a supported Linux host
+  lake exe cache get
+  lake build
+  lake comparator
+  python3 scripts/audit.py
+
+Python checks the local text, three numerical witnesses, the exact
+worked-example inequality and the file hashes. Lean checks the proofs.
+The script has no third-party dependencies and should run without -O.

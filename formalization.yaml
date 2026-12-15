@@ -1,0 +1,149 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Exact coincidences and sharp finite-resolution thresholds in eleven algebraic bases"
+  description: >-
+    Two algebraic bases can have isomorphic exact coincidence classes at every
+    word length and radically different probabilities of resolving those
+    classes at their respective digit scales. For an n-bit word u let
+    V = beta times the sum of u_i beta^i over i from 0 to n-1. For independent
+    uniform words let p be the probability of equal values and q the probability
+    of equal labels floor(m V - t), for a positive integer m and any real t.
+    We prove finite-resolution bounds for the eleven polynomials of Table 1
+    of Akiyama, Feng, Kempton and Persson. For six bases the least m giving
+    exact value discrimination at every positive length and every shift is
+    respectively 1, 1, 1, 5, 13 and 81 in the order of the challenge.
+    For the plastic root rho the smallest positive scaled gap is exactly
+    rho^(-9) at every length from 17 onwards.
+    At any m the exact share p/q is at least 1/K in a row with threshold K.
+    For the other five bases the exact share is at most 7 m r^n with explicit
+    rates r below one. Every fixed m then gives false matches at every shift
+    for all sufficiently large lengths. For the roots Q^4 = Q + 1 and
+    psi^4 = psi^3 + 1 we prove a word bijection preserving the exact
+    coincidence relation. Nevertheless q_psi/q_Q is at most
+    7 m (885/1000)^n for m at least 81, even for separately shifted grids.
+    We also bound a binary Fisher score ratio for varying the exact-match
+    mixture weight with fixed conditional laws. All statements concern
+    finite words. The normalized readings V/beta^n have cell widths
+    beta^(-n)/m, which depend on the base.
+  authors: ["Stephanie Alexander"]
+  license: "MIT"
+  responsible_maintainers: ["Stephanie Alexander"]
+classification:
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11K16", "28A80", "11R06", "37B10"]
+sources:
+  - title: "On the Hausdorff dimension of Bernoulli convolutions"
+    authors: ["Shigeki Akiyama", "De-Jun Feng", "Tom Kempton", "Tomas Persson"]
+    id: "doi:10.1093/imrn/rny209"
+    type: "paper"
+    location: "Table 1 and Section 3, especially Proposition 3.5"
+    relationship: "adapts"
+    note: >-
+      Uses the eleven polynomials and finite difference-graph framework,
+      adding a finite translated grid and a score comparison. No Hausdorff
+      dimension theorem from the source is a submitted statement.
+    author_endorsement: "not-contacted"
+  - title: "On the topology of polynomials with bounded integer coefficients"
+    authors: ["De-Jun Feng"]
+    id: "arXiv:1109.1407"
+    type: "paper"
+    location: "Density criterion for Y_m(q), applied with digit bound one"
+    relationship: "background"
+    note: "The qualitative obstruction for non-Pisot bases between one and two is classical. The rates here use separate count certificates."
+    author_endorsement: "not-contacted"
+  - title: "Some computations on the spectra of Pisot and Salem numbers"
+    authors: ["Peter Borwein", "Kevin G. Hare"]
+    id: "doi:10.1090/S0025-5718-01-01336-9"
+    type: "paper"
+    location: "Signed spectra and least nonzero spectral values"
+    relationship: "background"
+    note: "The comparison to the conventional spectral gap is given in ORIGINS.md. No claim to first computations is made."
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/stalex444/coincidence-table-eleven-rows/tree/ad3e680d5abf211499f66691ed14383f4ca9219b"
+    relationship: "builds-on"
+    note: >-
+      PALOMAR-2026-12-13-000045 supplies the reused proof modules under
+      CoincidenceCount, root enclosures and exact rational count bounds.
+      ORIGINS.md identifies the extracts and import changes. This submission
+      adds the real word model, separation certificates, sharpness, finite
+      observation inequalities and the paired quartic comparison.
+  - id: "https://github.com/Stalex444/arithmetic-of-time-inverse-tick-pisot/tree/8a4dee1073ead1491b8a077004de4291aac3e713"
+    relationship: "other"
+    note: >-
+      PALOMAR-2026-11-28-000094 identifies the outside root -psi of the
+      reversed quartic. This entry uses positive psi, with independent
+      algebra and no imports from that formalization.
+  - id: "https://github.com/stalex444/golden-family-boundary/tree/fc43a62561b4d7846ca25273229a4f964dff7ae5"
+    relationship: "other"
+    note: "PALOMAR-2026-09-01-000012 addresses the qualitative root properties. No code imported."
+status:
+  scope: >-
+    Five compared statements. Count, separation and score lemmas, the
+    normalized reading recursion and an exact cubic equality are proved
+    in the solution imports. The five challenge holes are intentional.
+    The solution and its dependencies within the project have no holes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: >-
+        Developed the finite-grid questions with the investigator, adapted
+        prior modules, wrote the Lean statements and proofs, generated
+        candidate separation tables in Python and checked them in Lean,
+        iterated against build diagnostics and prepared the documentation.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "Local macOS environment"
+      prompting_notes: >-
+        The investigator asked how distinguishability relates to Pisot
+        settling, existing time results and formal verification. The
+        compared mathematical statements exclude physical interpretations.
+    - method: "agent"
+      models: ["Anthropic Claude (Fable/Opus-class, 2026)"]
+      framework: "Claude Code"
+      tool_setup: "Inherited work only, as disclosed in the pinned earlier coincidence-table repository. See ORIGINS.md."
+  spend_usd: "subscription-based"
+  notes: "The local verification record is in BUILD.txt. The kernel checks the certificates regardless of the candidate generator."
+fidelity:
+  divergences: >-
+    A finite translated-grid comparison on the AFKP polynomial list.
+    The table's qualitative labels are contextual. The statements quantify
+    over positive real roots and contain no limit measure, dimensional
+    conclusion or source claim about an experiment. Only the refinement
+    thresholds are claimed sharp.
+review:
+  status: "unreviewed"
+  reviewers: []
+  notes: "Local automated checks are recorded separately. No independent mathematical review is asserted."
+alignment:
+  namespace: "Resolution"
+  statements:
+    - source: "README, Six least refinements and Five exponential bounds"
+      lean: "Resolution.eleven_bases"
+      module: "Solution"
+      status: "proved"
+    - source: "README, Why the quartic pair is useful"
+      lean: "Resolution.quartic_pair"
+      module: "Solution"
+      status: "proved"
+    - source: "README, Five compared theorems, item 3"
+      lean: "Resolution.threshold"
+      module: "Resolution.Reading"
+      status: "proved"
+    - source: "README, Five compared theorems, item 4"
+      lean: "Resolution.eventually_false"
+      module: "Resolution.Eventual"
+      status: "proved"
+    - source: "README, Five compared theorems, item 5"
+      lean: "Resolution.cubic_exact_gap"
+      module: "Resolution.Clock"
+      status: "proved"
+acknowledgements: >-
+  The prior MIT proof development and the mathematical literature are
+  credited in ORIGINS.md. Inclusion of a reference implies no endorsement.
